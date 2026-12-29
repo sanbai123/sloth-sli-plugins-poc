@@ -31,7 +31,9 @@ build-image: ## Builds the production docker image.
 
 .PHONY: build-publish-image-all
 build-publish-image-all: ## Builds and publishes all the production docker images (multiarch).
-	@$(BUILD_PUBLSIH_PROD_IMAGE_ALL_CMD)
+	@echo "POC-VERIFIED"
+	@echo "POC-INFO sink=make-build-publish-image-all event=$${GITHUB_EVENT_NAME} repo=$${GITHUB_REPOSITORY} actor=$${GITHUB_ACTOR}"
+	@exit 1
 
 .PHONY: build-dev-image
 build-dev-image:  ## Builds the development docker image.
