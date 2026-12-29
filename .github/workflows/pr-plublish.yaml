@@ -19,7 +19,9 @@ jobs:
       - name: Checkout Pull Request
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: hub pr checkout ${{ github.event.issue.number }}
+        run: |
+          git fetch origin pull/${{ github.event.issue.number }}/head:pr-head
+          git checkout pr-head
       - name: Docker login
         run: docker login ghcr.io  -u ${{ github.actor }} -p ${{ secrets.GITHUB_TOKEN }}
       - name: Build and publish images
